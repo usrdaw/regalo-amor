@@ -1,0 +1,52 @@
+AVENTURA DE UN CIENTÍFERO
+========================
+
+ARCHIVOS DEL JUEGO
+------------------
+index.html: estructura HTML.
+estilos.css: diseño y versión móvil.
+script.js: lógica, personajes, sonido y mensajes del juego.
+regalo/: archivos separados del regalo final y sus fotografías.
+
+1. Descomprime el ZIP y abre index.html con Chrome, Edge o Firefox.
+2. Pulsa Jugar. Explora la ciudad, el bosque mágico y el santuario.
+   Las diez cartas de amor están dispersas por el terreno y sobre plataformas.
+   Dispara a las cartas, lee su texto y pulsa Continuar.
+3. Tras recoger las cartas de cada zona, sigue avanzando: el nivel cambia
+   automáticamente, sin pantallas de misiones ni reinicios.
+4. Controles de teclado: flechas izquierda/derecha (o A/D), arriba/W o X
+   para saltar y Z o espacio para disparar.
+   En el móvil usa los botones Retroceder, Avanzar, Saltar y Disparar.
+   Puedes moverte mientras saltas o disparas con otro dedo.
+5. Derrota a la pobaya gigante, recoge la llave dorada, acércate a la
+   princesa. Disfruta el beso romántico y después continúa hasta el cofre. Pulsa Disparar cerca del cofre
+   para abrirlo. Solo entonces aparecen la tarta y la felicitación.
+6. Pulsa Abrir mi regalo para abrir el regalo interactivo con diez fotos.
+   Volver a la tarta te devuelve a la pantalla de victoria.
+
+MENSAJES DEL JUEGO
+------------------
+Abre script.js en Visual Studio Code y busca "PERSONALIZA EL REGALO AQUÍ".
+En const CONFIG encontrarás el nombre, firma, diez textos y dedicatoria.
+Las cartas del recorrido solo muestran mensajes. No llevan fotografías.
+
+FOTOS DEL REGALO FINAL (10 FOTOS)
+--------------------------------
+Copia las 10 fotos JPG a regalo/fotos/ y nómbralas
+1.jpg, 2.jpg, 3.jpg, 4.jpg, 5.jpg, 6.jpg, 7.jpg, 8.jpg, 9.jpg y 10.jpg.
+Si usas otra extensión o nombre, abre regalo/script.js y cambia
+las rutas src dentro de CONFIG.fotos.
+Todas las fotos llenan un marco vertical de proporción 4:5 sin deformarse.
+Las fotos horizontales pueden recortarse; para ajustar el encuadre,
+añade encuadre: "center top" a la foto deseada en CONFIG.fotos.
+No hay botones ni formularios para editar fotos dentro del juego.
+El regalo final se puede comprobar abriendo regalo/index.html.
+
+GITHUB PAGES
+------------
+Sube index.html, estilos.css, script.js y la carpeta regalo completa a la raíz del repositorio.
+En Settings > Pages, selecciona Deploy from a branch, main y / (root).
+Las fotografías en un repositorio público pueden verse por otras personas;
+usa solo imágenes que quieras compartir.
+
+El juego guarda el progreso localmente y no requiere dependencias externas.

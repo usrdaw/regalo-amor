@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Al rescate de mi amor · Aventura de cumpleaños</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+    <main class="game">
+        <div class="top">
+            <div class="brand">♥ &nbsp; AVENTURA DE CUMPLEAÑOS</div>
+            <div class="tools"><button id="sound" aria-label="Activar o desactivar sonido">♫ Sonido</button><button
+                    id="pause">Ⅱ Pausa</button><button id="full" aria-label="Pantalla completa">⛶</button></div>
+        </div>
+        <div class="stage" id="stage">
+            <canvas id="canvas" width="480" height="270"
+                aria-label="Videojuego de plataformas con un científico en un bosque mágico"></canvas>
+            <div id="hud" class="hud" hidden>
+                <div class="chip"><span class="life" id="life">♥♥♥♥♥</span>
+                    <div class="progress"><i id="progress"></i></div>
+                </div>
+                <div class="chip right"><span id="score">00000</span> PTS <span style="color:#ff9abb">♥</span><br><span
+                        id="care" style="font-size:1em;color:#ffe9b8">✉ 0 / 10</span><br><span id="zone"
+                        style="font-size:.7em;color:#ffd2ae">Ciudad del encuentro</span></div>
+            </div>
+            <div id="bossHud" class="boss-hud" hidden><strong>POBAYA GIGANTE</strong>
+                <div class="boss-health"><span id="bossHealth"></span></div>
+            </div>
+            <section class="overlay" id="menu">
+                <div class="panel compact">
+                    <h1>Aventura de un científero</h1><button class="primary" id="play">Jugar</button><input
+                        id="partner" type="hidden" value="mi amor"><input id="name" type="hidden" value="tu princesa">
+                </div>
+            </section>
+            <section class="overlay" id="missions" hidden>
+                <div class="panel map-panel">
+                    <div class="map-head">
+                        <h2>Misiones</h2><span id="mapCount">✉ 0/10</span>
+                    </div>
+                    <div class="mission-grid" id="missionGrid"><button data-chapter="0"><span>🏘️</span><strong>La
+                                ciudad</strong><small>4 cartas</small><em>Jugar</em></button><button
+                            data-chapter="1"><span>🌳</span><strong>Bosque mágico</strong><small>3
+                                cartas</small><em>Bloqueado</em></button><button
+                            data-chapter="2"><span>🐹</span><strong>Santuario</strong><small>3
+                                cartas</small><em>Bloqueado</em></button><button
+                            data-chapter="3"><span>👑</span><strong>Pobaya gigante</strong><small>Jefe, llave y
+                                cofre</small><em>Bloqueado</em></button></div>
+                    <div class="map-actions"><button id="albumBtn">♥ Álbum de recuerdos</button><button id="newGame"
+                            class="quiet">Nueva aventura</button></div>
+                </div>
+            </section>
+            <section class="overlay" id="album" hidden>
+                <div class="panel map-panel">
+                    <div class="map-head">
+                        <h2>Recuerdos</h2><span id="albumCount">0/10</span>
+                    </div>
+                    <div id="albumGrid" class="album-grid"></div><button id="albumBack">Volver a misiones</button>
+                </div>
+            </section>
+            <div id="loveNote" class="love-note" role="dialog" aria-modal="true" aria-labelledby="noteCount" hidden>
+                <div class="note-paper">
+                    <div id="noteCount" class="note-count"></div>
+                    <div class="note-copy">
+                        <p id="noteText"></p><button class="primary" id="continueNote">Continuar</button>
+                    </div>
+                </div>
+            </div>
+            <section class="overlay" id="paused" hidden>
+                <div class="panel">
+                    <h2>En pausa</h2>
+                    <p class="sub">¡El amor puede esperar un momentito!</p><button class="primary"
+                        id="resume">Continuar</button> <button id="restart">Reiniciar</button>
+                </div>
+            </section>
+            <section class="overlay" id="lost" hidden>
+                <div class="panel">
+                    <h2>¡No te rindas!</h2>
+                    <p class="sub">Todo gran héroe merece otra oportunidad.</p><button class="primary" id="retry">Volver
+                        a intentar</button> <button id="home">Misiones</button>
+                </div>
+            </section>
+            <section class="overlay" id="win" hidden>
+                <div class="celebration">
+                    <div class="cake-spot"><canvas id="birthdayCake" width="180" height="154" role="img"
+                            aria-label="Pastel gigante de cumpleaños con forma de cobaya en pixel art y velas animadas"></canvas>
+                        <p class="cake-caption">♥ ¡Pide un deseo! ♥</p>
+                    </div>
+                    <div class="win-copy">
+                        <div class="eyebrow">♥ Misión cumplida ♥</div>
+                        <h2>¡Feliz cumpleaños, <span id="winName"></span>!</h2>
+                        <div class="letter"><span id="finalLetter"></span><br><span class="accent" style="color:#ad416f"
+                                id="signed"></span></div>
+                        <p class="sub" id="finalScore"></p>
+                        <div class="win-actions"><button class="gift-button" id="openGift"><span class="gift-icon"
+                                    aria-hidden="true">🎁</span> Abrir mi regalo</button><button id="again">Volver a
+                                jugar</button></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <div class="controls">
+            <div class="keys"><button class="touch" data-key="left"
+                    aria-label="Retroceder">◀<small>RETROCEDER</small></button><button class="touch" data-key="right"
+                    aria-label="Avanzar">▶<small>AVANZAR</small></button></div>
+            <div class="keys"><button class="touch" data-key="jump"
+                    aria-label="Saltar">↥<small>SALTAR</small></button><button class="touch" data-key="fire"
+                    aria-label="Disparar">♥<small>DISPARAR</small></button></div>
+        </div>
+        <p class="hint" id="mission">Dispara a las 10 cartas de amor y recoge corazones.</p>
+    </main>
+    <div class="gift-view" id="giftView" role="dialog" aria-modal="true" aria-label="Regalo de cumpleaños" hidden>
+        <div class="gift-bar"><strong>♥ Tu regalo de cumpleaños</strong><button id="closeGift">Volver a la
+                tarta</button></div><iframe id="giftFrame"
+            title="Regalo de amor con diez cartas y fotografías"></iframe>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
